@@ -153,6 +153,7 @@ class SkillTreeManager {
         this.saveSkills();
         this.renderSkillTree();
         this.updateStatistics();
+        this.resetView(); // 自动重置视图
         this.hideSkillModal();
     }
 
@@ -378,15 +379,16 @@ class SkillTreeManager {
             </p>
             ${skill.parentId ? `<p><strong>父级技能:</strong> ${this.skills.find(s => s.id === skill.parentId)?.name || '未知'}</p>` : ''}
             ${!skill.parentId ? `<p><strong>子技能数量:</strong> ${this.skills.filter(s => s.parentId === skill.id).length}</p>` : ''}
-            <div style="margin-top: 10px;">
+            <div style="margin-top: 10px; display: flex; gap: 5px;">
                 <button onclick="skillManager.toggleSkillCompletion('${skill.id}')" 
                         class="btn btn-small ${skill.completed ? 'btn-secondary' : 'btn-primary'}"
-                        ${isLocked ? 'disabled' : ''}>
+                        ${isLocked ? 'disabled' : ''}
+                        style="flex: 1;">
                     ${skill.completed ? '标记为未完成' : '标记为完成'}
                 </button>
                 <button onclick="skillManager.deleteSkill('${skill.id}')" 
                         class="btn btn-small danger" 
-                        style="margin-left: 5px;">
+                        style="flex: 1;">
                     删除技能
                 </button>
             </div>
@@ -512,7 +514,7 @@ class SkillTreeManager {
         node.innerHTML = `
             <div class="skill-icon">${skill.icon}</div>
             <div class="skill-name">${skill.name}</div>
-            <div class="skill-desc">${skill.description || '暂无描述'}</div>
+            <div class="skill-desc">${skill.description || '<span style="color: #999; font-size: 10px;">未填写描述</span>'}</div>
         `;
 
         // 阻止右键菜单

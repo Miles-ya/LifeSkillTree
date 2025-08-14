@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifeSkillTree - 技能成就系统</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="skilltree_icon.png">
+    <link rel="shortcut icon" type="image/png" href="skilltree_icon.png">
 </head>
 <body>
     <div class="app-container">
@@ -32,23 +34,6 @@
                 </div>
             </div>
 
-            <div class="panel-section">
-                <h3>统计信息</h3>
-                <div id="statistics" class="statistics">
-                    <div class="stat-item">
-                        <span class="stat-label">总技能数:</span>
-                        <span id="totalSkills" class="stat-value">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">已完成:</span>
-                        <span id="completedSkills" class="stat-value">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">完成率:</span>
-                        <span id="completionRate" class="stat-value">0%</span>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <!-- 中间画布区域 -->
@@ -63,6 +48,22 @@
             
             <div class="skill-canvas" id="skillCanvas">
                 <!-- 技能节点将在这里动态生成 -->
+            </div>
+            
+            <!-- 右下角统计信息 -->
+            <div id="statistics" class="statistics">
+                <div class="stat-item">
+                    <span class="stat-label">总技能数:</span>
+                    <span id="totalSkills" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">已完成:</span>
+                    <span id="completedSkills" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">完成率:</span>
+                    <span id="completionRate" class="stat-value">0%</span>
+                </div>
             </div>
         </div>
     </div>
