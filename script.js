@@ -8,6 +8,7 @@ class SkillTreeManager {
         this.isDragging = false;
         this.dragOffset = { x: 0, y: 0 };
         this.initializeEventListeners();
+        this.checkFirstVisit();
         this.loadSkills();
         this.renderSkillTree();
         this.updateStatistics();
@@ -73,6 +74,22 @@ class SkillTreeManager {
                 this.hideSkillModal();
             }
         });
+
+        // 欢迎模态框事件
+        document.getElementById('closeWelcomeModal').addEventListener('click', () => {
+            this.hideWelcomeModal();
+        });
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            this.hideWelcomeModal();
+        });
+
+        // 点击欢迎模态框外部关闭
+        document.getElementById('welcomeModal').addEventListener('click', (e) => {
+            if (e.target.id === 'welcomeModal') {
+                this.hideWelcomeModal();
+            }
+        });
     }
 
     showSkillModal() {
@@ -85,6 +102,28 @@ class SkillTreeManager {
         const modal = document.getElementById('skillModal');
         modal.style.display = 'none';
         document.getElementById('addSkillForm').reset();
+    }
+
+    checkFirstVisit() {
+        const hasVisited = localStorage.getItem('lifeSkillTreeVisited');
+        if (!hasVisited) {
+            // 标记为已访问
+            localStorage.setItem('lifeSkillTreeVisited', 'true');
+            // 显示欢迎消息
+            setTimeout(() => {
+                this.showWelcomeModal();
+            }, 500); // 延迟500ms显示，确保页面完全加载
+        }
+    }
+
+    showWelcomeModal() {
+        const modal = document.getElementById('welcomeModal');
+        modal.style.display = 'block';
+    }
+
+    hideWelcomeModal() {
+        const modal = document.getElementById('welcomeModal');
+        modal.style.display = 'none';
     }
 
     updateParentSelect() {
