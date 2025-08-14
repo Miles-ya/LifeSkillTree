@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSkillTree - 技能成就系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧属性栏 -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h1>LifeSkillTree</h1>
+                <p>技能成就系统</p>
+            </div>
+            
+            <div class="panel-section">
+                <h3>控制面板</h3>
+                <div class="control-buttons">
+                    <button id="addSkillBtn" class="btn btn-primary">添加技能</button>
+                    <button id="exportBtn" class="btn btn-secondary">导出数据</button>
+                    <button id="importBtn" class="btn btn-secondary">导入数据</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>技能信息</h3>
+                <div id="skillInfo" class="skill-info">
+                    <p>点击一个技能查看详情</p>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>统计信息</h3>
+                <div id="statistics" class="statistics">
+                    <div class="stat-item">
+                        <span class="stat-label">总技能数:</span>
+                        <span id="totalSkills" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">已完成:</span>
+                        <span id="completedSkills" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">完成率:</span>
+                        <span id="completionRate" class="stat-value">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间画布区域 -->
+        <div class="canvas-container">
+            <div class="canvas-header">
+                <h2>技能树画布</h2>
+                <div class="canvas-controls">
+                    <button id="resetViewBtn" class="btn btn-small">重置视图</button>
+                    <button id="clearAllBtn" class="btn btn-small danger">清空画布</button>
+                </div>
+            </div>
+            
+            <div class="skill-canvas" id="skillCanvas">
+                <!-- 技能节点将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加技能表单模态框 -->
+    <div id="skillModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新技能</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <form id="addSkillForm">
+                <div class="form-group">
+                    <label for="skillName">技能名称:</label>
+                    <input type="text" id="skillName" required>
+                </div>
+                <div class="form-group">
+                    <label for="skillDescription">技能描述:</label>
+                    <textarea id="skillDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="skillParent">父级技能:</label>
+                    <select id="skillParent">
+                        <option value="">无（根技能）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="skillIcon">技能图标:</label>
+                    <select id="skillIcon">
+                        <option value="🎯">🎯 目标</option>
+                        <option value="📚">📚 学习</option>
+                        <option value="💻">💻 技术</option>
+                        <option value="🎨">🎨 创意</option>
+                        <option value="🏃">🏃 运动</option>
+                        <option value="🎵">🎵 音乐</option>
+                        <option value="🍳">🍳 烹饪</option>
+                        <option value="🌍">🌍 语言</option>
+                        <option value="💪">💪 健康</option>
+                        <option value="🧠">🧠 思维</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">创建技能</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

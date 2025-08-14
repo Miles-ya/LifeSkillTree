@@ -1,0 +1,504 @@
+/* LifeSkillTree - 我的世界风格技能成就系统 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Minecraft', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #F4A460 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 我的世界风格字体 */
+@font-face {
+    font-family: 'Minecraft';
+    src: url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+}
+
+body {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+}
+
+/* 应用容器 */
+.app-container {
+    display: flex;
+    height: 100vh;
+    background: #8B6914;
+    border: 8px solid #654321;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* 左侧属性栏 */
+.left-panel {
+    width: 300px;
+    background: linear-gradient(180deg, #A0522D 0%, #8B4513 100%);
+    border-right: 4px solid #654321;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #654321;
+    border: 3px solid #8B4513;
+    color: #FFF;
+}
+
+.panel-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.panel-header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.panel-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(139, 69, 19, 0.3);
+    border: 2px solid #654321;
+    border-radius: 5px;
+}
+
+.panel-section h3 {
+    color: #FFF;
+    margin-bottom: 15px;
+    font-size: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    border-bottom: 2px solid #654321;
+    padding-bottom: 5px;
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border: 3px solid #2E7D32;
+    box-shadow: 0 4px 0 #2E7D32;
+}
+
+.btn-primary:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #2E7D32;
+}
+
+.btn-secondary {
+    background: linear-gradient(180deg, #2196F3 0%, #1976D2 100%);
+    color: white;
+    border: 3px solid #1565C0;
+    box-shadow: 0 4px 0 #1565C0;
+}
+
+.btn-secondary:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1565C0;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 16px;
+}
+
+.danger {
+    background: linear-gradient(180deg, #f44336 0%, #d32f2f 100%);
+    border: 3px solid #b71c1c;
+    box-shadow: 0 4px 0 #b71c1c;
+}
+
+.danger:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b71c1c;
+}
+
+/* 技能信息面板 */
+.skill-info {
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 5px;
+    color: #FFF;
+    min-height: 120px;
+}
+
+.skill-info h4 {
+    color: #4CAF50;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.skill-info p {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.skill-info .skill-status {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.skill-info .status-completed {
+    background: #4CAF50;
+    color: white;
+}
+
+.skill-info .status-locked {
+    background: #757575;
+    color: white;
+}
+
+/* 统计信息 */
+.statistics {
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #FFF;
+}
+
+.stat-label {
+    font-weight: bold;
+}
+
+.stat-value {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* 中间画布区域 */
+.canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+    position: relative;
+}
+
+.canvas-header {
+    background: rgba(139, 69, 19, 0.9);
+    padding: 15px 20px;
+    border-bottom: 4px solid #654321;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.canvas-header h2 {
+    color: #FFF;
+    font-size: 24px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.canvas-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.skill-canvas {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    cursor: grab;
+}
+
+.skill-canvas:active {
+    cursor: grabbing;
+}
+
+/* 技能节点 - 我的世界成就风格 */
+.skill-node {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(145deg, #D4A574, #B8956A);
+    border: 4px solid #8B4513;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 
+        0 6px 0 rgba(0,0,0,0.3),
+        0 8px 16px rgba(0,0,0,0.3);
+    user-select: none;
+}
+
+.skill-node:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 rgba(0,0,0,0.3),
+        0 12px 20px rgba(0,0,0,0.4);
+}
+
+.skill-node.completed {
+    background: linear-gradient(145deg, #4CAF50, #45a049);
+    border-color: #2E7D32;
+    box-shadow: 
+        0 6px 0 rgba(46,125,50,0.5),
+        0 8px 16px rgba(76,175,80,0.4);
+}
+
+.skill-node.completed:hover {
+    box-shadow: 
+        0 10px 0 rgba(46,125,50,0.6),
+        0 12px 20px rgba(76,175,80,0.5);
+}
+
+.skill-node.locked {
+    background: linear-gradient(145deg, #757575, #616161);
+    border-color: #424242;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.skill-node.locked:hover {
+    transform: none;
+    box-shadow: 
+        0 6px 0 rgba(0,0,0,0.3),
+        0 8px 16px rgba(0,0,0,0.3);
+}
+
+.skill-node .skill-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}
+
+.skill-node .skill-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #FFF;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    margin-bottom: 5px;
+}
+
+.skill-node .skill-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    line-height: 1.2;
+}
+
+/* 连接线 */
+.connection-line {
+    position: absolute;
+    background: #8B4513;
+    z-index: 1;
+    height: 4px;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.connection-line.active {
+    background: #4CAF50;
+    box-shadow: 0 2px 4px rgba(76,175,80,0.5);
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #A0522D, #8B4513);
+    margin: 5% auto;
+    padding: 0;
+    border: 4px solid #654321;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    background: #654321;
+    color: white;
+    padding: 15px 20px;
+    border-bottom: 2px solid #8B4513;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 22px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.close-btn {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #ff6b6b;
+}
+
+.modal-content form {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #FFF;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #654321;
+    border-radius: 4px;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.form-group select option {
+    padding: 5px;
+}
+
+.form-group select option:disabled {
+    font-weight: bold;
+    color: #8B4513;
+    background: rgba(139, 69, 19, 0.1);
+}
+
+.form-group select option[value=""] {
+    font-weight: bold;
+    color: #2E7D32;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* 解锁动画 */
+@keyframes unlock {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.2) rotate(5deg); }
+    50% { transform: scale(1.3) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(3deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.skill-node.unlocking {
+    animation: unlock 0.6s ease-in-out;
+}
+
+/* 选中效果 */
+.skill-node.selected {
+    border-color: #FFD700;
+    box-shadow: 
+        0 0 20px rgba(255,215,0,0.6),
+        0 6px 0 rgba(0,0,0,0.3),
+        0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .left-panel {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 4px solid #654321;
+    }
+    
+    .canvas-container {
+        min-height: 500px;
+    }
+    
+    .skill-node {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .skill-node .skill-icon {
+        font-size: 24px;
+    }
+    
+    .skill-node .skill-name {
+        font-size: 12px;
+    }
+    
+    .skill-node .skill-desc {
+        font-size: 10px;
+    }
+}
